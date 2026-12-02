@@ -112,7 +112,7 @@ class CreditAccount(BankAccount):
 class AccountSevice:
     def __init__(self, account: Printable, logger: TransactionLogger):
         self.account = account
-        self.logger - logger
+        self.logger = logger
 
     def report(self) -> None:
         info = self.account.get_info()
@@ -131,7 +131,7 @@ if __name__ == "__main__":
     print(acc.get_info())
     acc.deposit(5000)
     acc.withdraw(3000)
-    print(f"Баланс после операции: {acc.balanceL:.2f}")
+    print(f"Баланс после операции: {acc.balance:.2f}")
     print(f"Прямой доступ заблокирован (name mangling): "
           f"{acc._BankAccount__balance == acc.balance}")
 
